@@ -3756,5 +3756,16 @@
     })();
 
     </script>
+    <!-- Load the Supabase library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Initialize your database connection -->
+<script>
+  const supabaseUrl = 'https://hckabqiqfxqgncexmuun.supabase.co/rest/v1/';
+  const supabaseKey = 'sb_publishable_aGS3r-FSS23dtGuL1U5GyQ_j8v_NwF6';
+  
+  // Create the client to interact with your data
+  const supabase = window.supabase.createClient(supabaseUrl, supabaseKey);
+</script>
 </body>
 </html>
