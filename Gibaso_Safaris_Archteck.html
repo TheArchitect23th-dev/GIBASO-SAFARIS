@@ -1,0 +1,3760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gibaso Safaris | Giving Back to Society</title>
+    <style>
+        :root {
+            --primary-color: #0b3c29;
+            --accent-color: #d4a373;
+            --light-bg: #f4f6f4;
+            --text-main: #333333;
+            --footer-bg: #000000;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Top Navigation Bar */
+        header {
+            background-color: var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Page Display Control */
+        .page-section {
+            display: none;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* Hero Slideshow Section (Landing Page Only) */
+        .hero {
+            position: relative;
+            height: 70vh;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            z-index: 1;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 2;
+        }
+
+        .hero-slide-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        /* Slideshow indicator dots */
+        .hero-dots {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 0.6rem;
+            z-index: 10;
+        }
+
+        .hero-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.4);
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+            border: 2px solid rgba(255,255,255,0.6);
+        }
+
+        .hero-dot.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        .hero-dot:hover {
+            background: rgba(255,255,255,0.7);
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: #bc8a5f;
+        }
+
+        /* Containers & Grids */
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--primary-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-content p {
+            font-size: 0.95rem;
+            color: #888;
+            margin-bottom: 1.5rem;
+        }
+
+        /* About Us Page Styles */
+        .about-section {
+            max-width: 1000px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+
+        .about-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .about-header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            text-transform: uppercase;
+        }
+
+        .about-story {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 1.8rem;
+            line-height: 1.8;
+            text-align: left;
+        }
+
+        .about-story h3 {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+            margin-top: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .triple-c-box {
+            background-color: rgba(11,60,41,0.6);
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem 2rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .triple-c-box h4 {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .triple-c-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .triple-c-box ul li {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ccc;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .overlay-card {
+            background: #111;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            height: 280px;
+            display: flex;
+            align-items: flex-end;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .overlay-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .card-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            width: 100%;
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .card-overlay h3 {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            font-weight: 800;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+        }
+
+        /* Generic Info Page View Style (For Purpose / What We Offer) */
+        .info-page-section {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+        }
+
+        .info-page-section h1 {
+            font-size: 2.3rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            letter-spacing: 1px;
+        }
+
+        .info-page-section p {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Subscription Promo Section */
+        .promo-banner-container {
+            max-width: 1200px;
+            margin: 4rem auto 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .promo-box {
+            background-color: rgba(0,0,0,0.3);
+            border: 1px solid rgba(212,163,115,0.3);
+            border-radius: 12px;
+            padding: 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .promo-img-side {
+            flex: 1;
+            min-width: 300px;
+            height: 240px;
+            border-radius: 8px;
+            background: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80') no-repeat center center/cover;
+        }
+
+        .promo-form-side {
+            flex: 1.2;
+            min-width: 300px;
+        }
+
+        .promo-form-side h3 {
+            font-size: 1.6rem;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .promo-form-side p {
+            font-size: 0.95rem;
+            color: #999;
+            margin-bottom: 1.5rem;
+        }
+
+        .promo-form-side p a {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 0.3rem;
+        }
+
+        .form-group label span {
+            color: #d90429;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s;
+            background: var(--primary-color);
+            width: 100%;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            border-color: var(--primary-color);
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .form-checkbox input {
+            margin-top: 0.2rem;
+        }
+
+        .form-checkbox a {
+            color: var(--primary-color);
+            text-decoration: underline;
+        }
+
+        .promo-btn, .submit-btn {
+            background-color: #000000;
+            color: #ffffff;
+            border: none;
+            padding: 0.85rem 2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .promo-btn:hover, .submit-btn:hover {
+            background-color: #333333;
+        }
+
+        /* Contact Us Layout Styles */
+        .contact-section {
+            max-width: 1100px;
+            margin: 4rem auto;
+            padding: 3rem 2rem;
+        }
+
+        .contact-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 3rem;
+            color: var(--accent-color);
+        }
+
+        .contact-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .contact-card-box {
+            background-color: rgba(0,0,0,0.25);
+            padding: 2.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(212,163,115,0.2);
+        }
+
+        .contact-card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-icon {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 0.6rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            width: 40px;
+            height: 40px;
+        }
+
+        .contact-card-header h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        .contact-card-box p {
+            font-size: 0.95rem;
+            color: #bbb;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .contact-card-box a {
+            color: var(--accent-color);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .country-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #bbb;
+        }
+
+        /* Contact Form Layout */
+        .contact-form-container {
+            background-color: rgba(0,0,0,0.25);
+            padding: 3rem;
+            border-radius: 8px;
+            border: 1px solid rgba(212,163,115,0.2);
+        }
+
+        .contact-form-container .contact-card-header {
+            margin-bottom: 2rem;
+        }
+
+        .form-section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #999;
+            margin-bottom: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group-full {
+            margin-bottom: 1.2rem;
+        }
+
+        .custom-submit-btn {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border: none;
+            padding: 1rem 2.5rem;
+            font-weight: bold;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 1rem;
+        }
+
+        .custom-submit-btn:hover {
+            background-color: #c4935e;
+            transform: translateY(-2px);
+        }
+
+        .required-note {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 0.8rem;
+        }
+
+
+        /* ===== Landing Page Feature Sections (Holiday Types, Last Minute, Offers, Travel Guides) ===== */
+        .landing-feature-section {
+            position: relative;
+            min-height: 55vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #fff;
+            text-align: center;
+        }
+
+        .landing-feature-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: brightness(0.45);
+            z-index: 1;
+        }
+
+        .landing-feature-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(180deg, rgba(11,60,41,0.3) 0%, rgba(0,0,0,0.5) 100%);
+            z-index: 2;
+        }
+
+        .landing-feature-content {
+            position: relative;
+            z-index: 3;
+            max-width: 900px;
+            padding: 4rem 2rem;
+        }
+
+        .landing-feature-content .feature-emoji {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .landing-feature-content h2 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.8rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        }
+
+        .landing-feature-content h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .landing-feature-content p {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            max-width: 720px;
+            margin: 0 auto 1.5rem auto;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+        }
+
+        .landing-feature-content .feature-tagline {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 1rem;
+        }
+
+        /* Holiday type cards grid */
+        .holiday-types-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 2.5rem auto 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .holiday-type-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 340px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .holiday-type-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+        }
+
+        .holiday-type-card-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .holiday-type-card:hover .holiday-type-card-bg {
+            transform: scale(1.08);
+        }
+
+        .holiday-type-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.2rem 1rem;
+            background: linear-gradient(0deg, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 60%, transparent 100%);
+            z-index: 2;
+        }
+
+        .holiday-type-card-overlay h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 0.3rem;
+        }
+
+        .holiday-type-card-overlay p {
+            font-size: 0.78rem;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        .holiday-type-card-icon {
+            position: absolute;
+            top: 1rem; right: 1rem;
+            width: 42px; height: 42px;
+            background: rgba(11,60,41,0.85);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            z-index: 3;
+            border: 2px solid var(--accent-color);
+        }
+
+        /* Last Minute & Offers dual-card layout */
+        .dual-card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 2.5rem auto 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .dual-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 380px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .dual-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0,0,0,0.5);
+        }
+
+        .dual-card-bg {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+
+        .dual-card:hover .dual-card-bg {
+            transform: scale(1.05);
+        }
+
+        .dual-card-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            padding: 1.5rem 1.2rem;
+            background: linear-gradient(0deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+            z-index: 2;
+        }
+
+        .dual-card-overlay h4 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 0.4rem;
+        }
+
+        .dual-card-overlay p {
+            font-size: 0.85rem;
+            color: #ddd;
+            line-height: 1.5;
+        }
+
+        .dual-card-badge {
+            position: absolute;
+            top: 1rem; left: 1rem;
+            padding: 0.4rem 0.9rem;
+            background: var(--accent-color);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 4px;
+            z-index: 3;
+        }
+
+        /* Travel Guides mini cards */
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 2.5rem auto 0 auto;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        .guide-card {
+            background: rgba(11,60,41,0.85);
+            border: 1px solid rgba(212,163,115,0.3);
+            border-radius: 10px;
+            padding: 1.5rem 1.2rem;
+            text-align: left;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+        }
+
+        .guide-card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.6rem;
+            display: block;
+        }
+
+        .guide-card h5 {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .guide-card p {
+            font-size: 0.8rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        .guide-card a {
+            display: inline-block;
+            margin-top: 0.7rem;
+            font-size: 0.75rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .guide-card a:hover {
+            color: #fff;
+        }
+
+        /* Triple C badge in feature sections */
+        .triple-c-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1.2rem;
+            background: rgba(11,60,41,0.8);
+            border: 1px solid var(--accent-color);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-color);
+            margin: 1.5rem auto 0 auto;
+        }
+
+        /* Responsive for feature sections */
+        @media (max-width: 900px) {
+            .landing-feature-content h2 {
+                font-size: 1.8rem;
+            }
+            .holiday-types-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .dual-card-row {
+                grid-template-columns: 1fr;
+            }
+            .guides-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .landing-feature-content h2 {
+                font-size: 1.4rem;
+            }
+            .holiday-types-grid {
+                grid-template-columns: 1fr;
+            }
+            .guides-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== Dark-themed Form Inputs ===== */
+        .contact-form-container input,
+        .contact-form-container select,
+        .contact-form-container textarea {
+            background-color: rgba(255,255,255,0.08);
+            border: 1px solid rgba(212,163,115,0.25);
+            color: #ddd;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            width: 100%;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form-container input:focus,
+        .contact-form-container select:focus,
+        .contact-form-container textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(212,163,115,0.2);
+        }
+
+        .contact-form-container input::placeholder,
+        .contact-form-container textarea::placeholder {
+            color: #777;
+        }
+
+        .contact-form-container label {
+            color: #bbb;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .contact-form-container label span {
+            color: var(--accent-color);
+        }
+
+        .promo-form-side input[type="text"],
+        .promo-form-side input[type="email"] {
+            background-color: rgba(255,255,255,0.08);
+            border: 1px solid rgba(212,163,115,0.25);
+            color: #ddd;
+            padding: 0.7rem;
+            border-radius: 6px;
+            width: 100%;
+            transition: border-color 0.3s;
+        }
+
+        .promo-form-side input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        .promo-form-side label {
+            color: #bbb;
+            font-size: 0.85rem;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        .promo-form-side label span {
+            color: var(--accent-color);
+        }
+
+        .promo-form-side input[type="checkbox"] + label {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        .promo-form-side input[type="checkbox"] + label a {
+            color: var(--accent-color);
+        }
+
+        /* ===== Client Reviews Section ===== */
+        .reviews-section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .reviews-section h2 {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .reviews-subtitle {
+            text-align: center;
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .reviews-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .review-stat {
+            text-align: center;
+        }
+
+        .review-stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+
+        .review-stat-label {
+            font-size: 0.8rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 900px) {
+            .reviews-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 600px) {
+            .reviews-grid { grid-template-columns: 1fr; }
+            .reviews-stats { gap: 1.5rem; }
+        }
+
+        .review-card {
+            background: rgba(0,0,0,0.25);
+            border: 1px solid rgba(212,163,115,0.2);
+            border-radius: 10px;
+            padding: 1.5rem;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .review-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-color);
+        }
+
+        .review-stars {
+            color: var(--accent-color);
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: 2px;
+        }
+
+        .review-card blockquote {
+            font-size: 0.9rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .review-trip {
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 0.2rem;
+        }
+
+        .review-cta {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+
+        .review-cta p {
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        /* Compact Black Footer */
+        footer {
+            background-color: var(--footer-bg);
+            color: #fff;
+            padding: 2.5rem 2rem 1.5rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 900px) {
+            .footer-container {
+                grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            }
+        }
+
+        .footer-col h4 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.6rem;
+        }
+
+        .footer-col ul li a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-col ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-img-col {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .footer-kili-wrapper {
+            position: relative;
+            width: 200px;
+            height: 130px;
+            overflow: hidden;
+            border-radius: 6px;
+            margin: 0 auto;
+        }
+
+        .footer-kili-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        .footer-kili-strikethrough {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            transform: translateY(-50%);
+            z-index: 5;
+        }
+
+        .footer-kili-strikethrough span {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 2.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #ffffff;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.9), 0 0 30px rgba(0,0,0,0.7);
+        }
+
+        .footer-kili-strikethrough span::after {
+            content: '';
+            position: absolute;
+            left: -4%;
+            right: -4%;
+            top: 50%;
+            height: 3px;
+            background: var(--accent-color);
+            transform: rotate(-4deg);
+            box-shadow: 0 0 8px rgba(212,163,115,0.6);
+        }
+
+        /* Footer expand panel - overlays without stretching footer */
+        .footer-expand-panel {
+            display: none;
+            position: absolute;
+            bottom: 100%;
+            left: 0;
+            width: 340px;
+            max-height: 320px;
+            overflow-y: auto;
+            background: #111;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 0;
+            z-index: 1000;
+            box-shadow: 0 -8px 30px rgba(0,0,0,0.6);
+            animation: footerPanelFadeIn 0.25s ease;
+        }
+
+        @keyframes footerPanelFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer-expand-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .footer-expand-panel::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 2px;
+        }
+
+        .footer-expand-panel.open {
+            display: block;
+        }
+
+        .footer-expand-panel-inner {
+            padding: 1.2rem 1rem;
+        }
+
+        .footer-expand-panel-inner h5 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-color);
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-expand-panel-inner p {
+            font-size: 0.75rem;
+            color: #aaa;
+            line-height: 1.5;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-expand-panel-inner ul {
+            list-style: none;
+            padding: 0;
+            margin: 0.4rem 0 0.6rem 0;
+        }
+
+        .footer-expand-panel-inner ul li {
+            font-size: 0.73rem;
+            color: #999;
+            margin-bottom: 0.35rem;
+            padding-left: 0.8rem;
+            position: relative;
+            line-height: 1.45;
+        }
+
+        .footer-expand-panel-inner ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        .footer-expand-panel-inner ul li strong {
+            color: var(--accent-color);
+        }
+
+        .footer-panel-close {
+            display: block;
+            margin-top: 0.8rem;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.7rem;
+            color: #888;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s, border-color 0.3s;
+        }
+
+        .footer-panel-close:hover {
+            color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .footer-expand-link {
+            cursor: pointer;
+        }
+
+        .footer-expand-link.open {
+            color: var(--accent-color) !important;
+        }
+
+        .footer-about-col {
+            position: relative;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #777;
+            font-size: 0.8rem;
+        }
+    
+/* Floating Communication Dock */
+.float-dock {
+    position: fixed;
+    right: 20px;
+    bottom: 28px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+}
+.float-dock > * {
+    pointer-events: auto;
+}
+
+/* Main chat toggle button */
+.float-chat-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-color, #0b3c29);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+.float-chat-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.float-chat-toggle svg {
+    width: 28px;
+    height: 28px;
+    fill: #ffffff;
+    transition: transform 0.3s;
+}
+.float-chat-toggle.open svg {
+    transform: rotate(90deg);
+}
+
+/* Notification badge */
+.float-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    background: #e74c3c;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    animation: floatBadgePulse 2s ease-in-out infinite;
+}
+@keyframes floatBadgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* "Message us" tooltip */
+.float-tooltip {
+    position: absolute;
+    right: 72px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    color: var(--text-main, #333);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+.float-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-left-color: #ffffff;
+}
+.float-chat-toggle:hover .float-tooltip {
+    opacity: 1;
+}
+
+/* Vertical channel buttons */
+.float-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+.float-channels.open {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.float-channel-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    text-decoration: none;
+}
+.float-channel-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+}
+.float-channel-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: #ffffff;
+}
+
+/* Individual channel colors */
+.float-whatsapp { background: #25D366; }
+.float-phone    { background: var(--primary-color, #0b3c29); }
+.float-email    { background: #2563eb; }
+.float-instagram { background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737); }
+.float-location { background: #6b7280; }
+.float-tiktok  { background: #010101; }
+.float-youtube { background: #FF0000; }
+
+/* Channel labels (shown on hover) */
+.float-channel-label {
+    position: absolute;
+    right: 58px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    color: var(--text-main, #333);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+}
+.float-channel-label::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-left-color: #ffffff;
+}
+.float-channel-btn:hover .float-channel-label {
+    opacity: 1;
+}
+
+/* Back-to-top */
+.float-back-top {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #e5e7eb;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    align-self: flex-end;
+}
+.float-back-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.float-back-top:hover {
+    background: #d1d5db;
+}
+.float-back-top svg {
+    width: 18px;
+    height: 18px;
+    fill: #374151;
+}
+
+/* Quick Contact Form (expandable panel) */
+.float-contact-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 100px;
+    width: 340px;
+    max-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    z-index: 9998;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+.float-contact-panel.open {
+    max-height: 520px;
+    opacity: 1;
+}
+.float-contact-panel-header {
+    background: var(--primary-color, #0b3c29);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.float-contact-panel-header svg {
+    width: 24px;
+    height: 24px;
+    fill: #ffffff;
+}
+.float-contact-panel-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+.float-contact-panel-body {
+    padding: 18px 20px;
+}
+.float-contact-panel-body p {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 14px;
+}
+.float-contact-panel-body input,
+.float-contact-panel-body textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.float-contact-panel-body input:focus,
+.float-contact-panel-body textarea:focus {
+    border-color: var(--primary-color, #0b3c29);
+}
+.float-contact-panel-body textarea {
+    height: 70px;
+    resize: none;
+}
+.float-contact-send {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary-color, #0b3c29);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.float-contact-send:hover {
+    background: #0a3020;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .float-dock {
+        right: 12px;
+        bottom: 18px;
+    }
+    .float-chat-toggle {
+        width: 52px;
+        height: 52px;
+    }
+    .float-channel-btn {
+        width: 42px;
+        height: 42px;
+    }
+    .float-channel-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    .float-contact-panel {
+        width: calc(100vw - 24px);
+        right: 12px;
+        bottom: 84px;
+    }
+    .float-tooltip,
+    .float-channel-label {
+        display: none;
+    }
+}
+
+
+/* ═══════ Floating Language Selector ═══════ */
+.lang-float {
+    position: fixed;
+    left: 20px;
+    top: 100px;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Current language display */
+.lang-current {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.97);
+    border: 2px solid var(--primary-color, #0b3c29);
+    border-radius: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transition: box-shadow 0.3s, transform 0.2s;
+    min-width: 150px;
+}
+.lang-current:hover {
+    box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+    transform: translateY(-1px);
+}
+.lang-current .lang-flag {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+.lang-current .lang-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary-color, #0b3c29);
+}
+.lang-current .lang-arrow {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--primary-color, #0b3c29);
+    transition: transform 0.3s;
+}
+.lang-current.open .lang-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown list */
+.lang-dropdown {
+    margin-top: 6px;
+    background: rgba(255,255,255,0.97);
+    border: 2px solid var(--primary-color, #0b3c29);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+    width: 150px;
+}
+.lang-dropdown.open {
+    max-height: 400px;
+    opacity: 1;
+}
+
+.lang-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f0f0f0;
+}
+.lang-option:last-child {
+    border-bottom: none;
+}
+.lang-option:hover {
+    background: #f4f6f4;
+}
+.lang-option.active {
+    background: var(--primary-color, #0b3c29);
+    color: #fff;
+}
+.lang-option.active .lang-opt-label {
+    color: #ffffff;
+}
+.lang-option .lang-flag {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+.lang-option .lang-opt-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-main, #333);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .lang-float {
+        left: 10px;
+        top: 78px;
+    }
+    .lang-current {
+        padding: 8px 12px;
+        min-width: 130px;
+    }
+    .lang-dropdown {
+        width: 130px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo" onclick="switchPage('landing')">Gibaso Safaris</div>
+            <ul class="nav-links">
+                <li><a href="javascript:void(0);" onclick="switchPage('landing', 'destinations')">Destinations</a></li>
+                <li><a href="javascript:void(0);" onclick="switchPage('holiday-types')">Holiday Types</a></li>
+                <li><a href="javascript:void(0);" onclick="switchPage('last-minute')">Last Minute</a></li>
+                <li><a href="javascript:void(0);" onclick="switchPage('offers')">Offers</a></li>
+                <li><a href="javascript:void(0);" onclick="switchPage('travel-guides')">Travel Guides</a></li>
+                <li><a href="javascript:void(0);" onclick="switchPage('about')">About Us</a></li>
+                <li><a href="javascript:void(0);" onclick="switchPage('contact')">Contact Us</a></li>
+            </ul>
+        </div>
+    </header>
+    <!-- Floating Language Selector -->
+    <div class="lang-float" id="langFloat">
+        <div class="lang-current" id="langCurrent" onclick="toggleLangDropdown()">
+            <span class="lang-flag" id="langCurrentFlag">🇬🇧</span>
+            <span class="lang-label" id="langCurrentLabel">English</span>
+            <span class="lang-arrow">▼</span>
+        </div>
+        <div class="lang-dropdown" id="langDropdown">
+            <div class="lang-option" data-lang="en" onclick="selectLang(this)">
+                <span class="lang-flag">🇬🇧</span>
+                <span class="lang-opt-label">English</span>
+            </div>
+            <div class="lang-option" data-lang="zh" onclick="selectLang(this)">
+                <span class="lang-flag">🇨🇳</span>
+                <span class="lang-opt-label">中文</span>
+            </div>
+            <div class="lang-option" data-lang="es" onclick="selectLang(this)">
+                <span class="lang-flag">🇪🇸</span>
+                <span class="lang-opt-label">Español</span>
+            </div>
+            <div class="lang-option" data-lang="de" onclick="selectLang(this)">
+                <span class="lang-flag">🇩🇪</span>
+                <span class="lang-opt-label">Deutsch</span>
+            </div>
+            <div class="lang-option" data-lang="fr" onclick="selectLang(this)">
+                <span class="lang-flag">🇫🇷</span>
+                <span class="lang-opt-label">Français</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- LANDING PAGE VIEW -->
+    <div id="landing-page" class="page-section active">
+        <!-- Hero Slideshow Banner -->
+        <section class="hero" id="hero-slideshow">
+            <!-- Slide Backgrounds -->
+            <div class="hero-slide active" data-slide="0">
+                <div class="hero-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&q=80');"></div>
+            </div>
+            <div class="hero-slide" data-slide="1">
+                <div class="hero-slide-bg" style="background-image: url('https://cdn.oreateai.com/aiimage/upload/8ba9fc4379f62e2fe30bb8c7/08709d70f357063762f0b0dc51ac37e8.jpeg');"></div>
+            </div>
+            <div class="hero-slide" data-slide="2">
+                <div class="hero-slide-bg" style="background-image: url('https://cdn.oreateai.com/aiimage/upload/8ba9fc4379f62e2fe30bb8c7/4116471968986e66001ec2fb4db90acf.jpeg');"></div>
+            </div>
+
+            <!-- Shared Hero Content (always visible on top) -->
+            <div class="hero-content">
+                <h1>Travel That Gives Back</h1>
+                <p>Experience authentic, grassroots African adventures designed to protect wildlife and uplift local communities.</p>
+                <a href="javascript:void(0);" onclick="switchPage('landing', 'destinations')" class="btn">Explore Expeditions</a>
+            </div>
+
+            <!-- Slideshow Dots -->
+            <div class="hero-dots">
+                <div class="hero-dot active" data-slide="0" onclick="goToSlide(0)"></div>
+                <div class="hero-dot" data-slide="1" onclick="goToSlide(1)"></div>
+                <div class="hero-dot" data-slide="2" onclick="goToSlide(2)"></div>
+            </div>
+        </section>
+
+        <!-- Featured Expeditions Grid Section -->
+        <div class="container" id="destinations">
+            <div class="section-title">
+                <h2>Featured Expeditions</h2>
+                <p>Handcrafted journeys built with absolute local transparency and grassroots impact.</p>
+            </div>
+
+            <div class="grid">
+                <!-- Card 1 -->
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Serengeti Wildlife Migration</h3>
+                        <p>Immerse yourself in the heart of East Africa with local guides while directly supporting regional conservation initiatives.</p>
+                        <a href="javascript:void(0);" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Itinerary</a>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Ngorongoro & Cultural Trails</h3>
+                        <p>Discover breathtaking landscapes paired with community-driven tourism experiences that keep benefits on the ground.</p>
+                        <a href="javascript:void(0);" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Itinerary</a>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80');"></div>
+                    <div class="card-content">
+                        <h3>Tarangire & Wilderness Explorer</h3>
+                        <p>Step off the beaten path with an impact-driven travel model focused on absolute transparency and genuine local roots.</p>
+                        <a href="javascript:void(0);" class="btn" style="padding: 0.5rem 1rem; font-size: 0.85rem;">View Itinerary</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Landing Page Teaser Links to Dedicated Pages -->
+        <div class="landing-teasers" style="max-width:1100px;margin:3rem auto;padding:0 2rem;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;">
+            <div class="landing-teaser-card" onclick="switchPage('holiday-types')" style="position:relative;border-radius:10px;overflow:hidden;height:220px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:transform 0.3s,box-shadow 0.3s;">
+                <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1580686803023-f221abbe6e27?auto=format&fit=crop&w=600&q=80') center/cover;filter:brightness(0.4);"></div>
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem;background:linear-gradient(0deg,rgba(0,0,0,0.8),transparent);z-index:2;">
+                    <span style="font-size:1.5rem;">🌍</span>
+                    <h4 style="color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:0.95rem;margin-top:0.3rem;">Holiday Types</h4>
+                </div>
+            </div>
+            <div class="landing-teaser-card" onclick="switchPage('last-minute')" style="position:relative;border-radius:10px;overflow:hidden;height:220px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:transform 0.3s,box-shadow 0.3s;">
+                <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://www.journeyera.com/wp-content/uploads/2021/04/mount-meru-waterfall-hike-tanzania-09297.jpg') center/cover;filter:brightness(0.4);"></div>
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem;background:linear-gradient(0deg,rgba(0,0,0,0.8),transparent);z-index:2;">
+                    <span style="font-size:1.5rem;">⚡</span>
+                    <h4 style="color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:0.95rem;margin-top:0.3rem;">Last Minute</h4>
+                </div>
+            </div>
+            <div class="landing-teaser-card" onclick="switchPage('offers')" style="position:relative;border-radius:10px;overflow:hidden;height:220px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:transform 0.3s,box-shadow 0.3s;">
+                <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80') center/cover;filter:brightness(0.4);"></div>
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem;background:linear-gradient(0deg,rgba(0,0,0,0.8),transparent);z-index:2;">
+                    <span style="font-size:1.5rem;">💰</span>
+                    <h4 style="color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:0.95rem;margin-top:0.3rem;">Offers</h4>
+                </div>
+            </div>
+            <div class="landing-teaser-card" onclick="switchPage('travel-guides')" style="position:relative;border-radius:10px;overflow:hidden;height:220px;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,0.3);transition:transform 0.3s,box-shadow 0.3s;">
+                <div style="position:absolute;top:0;left:0;width:100%;height:100%;background:url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80') center/cover;filter:brightness(0.4);"></div>
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem;background:linear-gradient(0deg,rgba(0,0,0,0.8),transparent);z-index:2;">
+                    <span style="font-size:1.5rem;">📘</span>
+                    <h4 style="color:#fff;text-transform:uppercase;letter-spacing:1px;font-size:0.95rem;margin-top:0.3rem;">Travel Guides</h4>
+                </div>
+            </div>
+        </div>
+        <style>
+            .landing-teaser-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.5); }
+            @media (max-width: 900px) { .landing-teasers { grid-template-columns: repeat(2, 1fr); } }
+            @media (max-width: 600px) { .landing-teasers { grid-template-columns: 1fr; } }
+        
+/* Floating Communication Dock */
+.float-dock {
+    position: fixed;
+    right: 20px;
+    bottom: 28px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    pointer-events: none;
+}
+.float-dock > * {
+    pointer-events: auto;
+}
+
+/* Main chat toggle button */
+.float-chat-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--primary-color, #0b3c29);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+}
+.float-chat-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+.float-chat-toggle svg {
+    width: 28px;
+    height: 28px;
+    fill: #ffffff;
+    transition: transform 0.3s;
+}
+.float-chat-toggle.open svg {
+    transform: rotate(90deg);
+}
+
+/* Notification badge */
+.float-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    width: 22px;
+    height: 22px;
+    background: #e74c3c;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #fff;
+    animation: floatBadgePulse 2s ease-in-out infinite;
+}
+@keyframes floatBadgePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+/* "Message us" tooltip */
+.float-tooltip {
+    position: absolute;
+    right: 72px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    color: var(--text-main, #333);
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+.float-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 6px solid transparent;
+    border-left-color: #ffffff;
+}
+.float-chat-toggle:hover .float-tooltip {
+    opacity: 1;
+}
+
+/* Vertical channel buttons */
+.float-channels {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+}
+.float-channels.open {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.float-channel-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    text-decoration: none;
+}
+.float-channel-btn:hover {
+    transform: scale(1.12);
+    box-shadow: 0 5px 18px rgba(0,0,0,0.35);
+}
+.float-channel-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: #ffffff;
+}
+
+/* Individual channel colors */
+.float-whatsapp { background: #25D366; }
+.float-phone    { background: var(--primary-color, #0b3c29); }
+.float-email    { background: #2563eb; }
+.float-instagram { background: linear-gradient(135deg, #833AB4, #FD1D1D, #F77737); }
+.float-location { background: #6b7280; }
+.float-tiktok  { background: #010101; }
+.float-youtube { background: #FF0000; }
+
+/* Channel labels (shown on hover) */
+.float-channel-label {
+    position: absolute;
+    right: 58px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #ffffff;
+    color: var(--text-main, #333);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+}
+.float-channel-label::after {
+    content: '';
+    position: absolute;
+    right: -5px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 5px solid transparent;
+    border-left-color: #ffffff;
+}
+.float-channel-btn:hover .float-channel-label {
+    opacity: 1;
+}
+
+/* Back-to-top */
+.float-back-top {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+    background: #e5e7eb;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s, background 0.2s;
+    align-self: flex-end;
+}
+.float-back-top.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.float-back-top:hover {
+    background: #d1d5db;
+}
+.float-back-top svg {
+    width: 18px;
+    height: 18px;
+    fill: #374151;
+}
+
+/* Quick Contact Form (expandable panel) */
+.float-contact-panel {
+    position: fixed;
+    right: 20px;
+    bottom: 100px;
+    width: 340px;
+    max-height: 0;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    z-index: 9998;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+    opacity: 0;
+}
+.float-contact-panel.open {
+    max-height: 520px;
+    opacity: 1;
+}
+.float-contact-panel-header {
+    background: var(--primary-color, #0b3c29);
+    color: #fff;
+    padding: 18px 20px;
+    border-radius: 16px 16px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.float-contact-panel-header svg {
+    width: 24px;
+    height: 24px;
+    fill: #ffffff;
+}
+.float-contact-panel-header h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0;
+}
+.float-contact-panel-body {
+    padding: 18px 20px;
+}
+.float-contact-panel-body p {
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 14px;
+}
+.float-contact-panel-body input,
+.float-contact-panel-body textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.float-contact-panel-body input:focus,
+.float-contact-panel-body textarea:focus {
+    border-color: var(--primary-color, #0b3c29);
+}
+.float-contact-panel-body textarea {
+    height: 70px;
+    resize: none;
+}
+.float-contact-send {
+    width: 100%;
+    padding: 10px;
+    background: var(--primary-color, #0b3c29);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.float-contact-send:hover {
+    background: #0a3020;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .float-dock {
+        right: 12px;
+        bottom: 18px;
+    }
+    .float-chat-toggle {
+        width: 52px;
+        height: 52px;
+    }
+    .float-channel-btn {
+        width: 42px;
+        height: 42px;
+    }
+    .float-channel-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+    .float-contact-panel {
+        width: calc(100vw - 24px);
+        right: 12px;
+        bottom: 84px;
+    }
+    .float-tooltip,
+    .float-channel-label {
+        display: none;
+    }
+}
+
+
+/* ═══════ Floating Language Selector ═══════ */
+.lang-float {
+    position: fixed;
+    left: 20px;
+    top: 100px;
+    z-index: 9998;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Current language display */
+.lang-current {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.97);
+    border: 2px solid var(--primary-color, #0b3c29);
+    border-radius: 12px;
+    padding: 10px 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transition: box-shadow 0.3s, transform 0.2s;
+    min-width: 150px;
+}
+.lang-current:hover {
+    box-shadow: 0 6px 22px rgba(0,0,0,0.25);
+    transform: translateY(-1px);
+}
+.lang-current .lang-flag {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+.lang-current .lang-label {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--primary-color, #0b3c29);
+}
+.lang-current .lang-arrow {
+    margin-left: auto;
+    font-size: 0.65rem;
+    color: var(--primary-color, #0b3c29);
+    transition: transform 0.3s;
+}
+.lang-current.open .lang-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown list */
+.lang-dropdown {
+    margin-top: 6px;
+    background: rgba(255,255,255,0.97);
+    border: 2px solid var(--primary-color, #0b3c29);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+    width: 150px;
+}
+.lang-dropdown.open {
+    max-height: 400px;
+    opacity: 1;
+}
+
+.lang-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border-bottom: 1px solid #f0f0f0;
+}
+.lang-option:last-child {
+    border-bottom: none;
+}
+.lang-option:hover {
+    background: #f4f6f4;
+}
+.lang-option.active {
+    background: var(--primary-color, #0b3c29);
+    color: #fff;
+}
+.lang-option.active .lang-opt-label {
+    color: #ffffff;
+}
+.lang-option .lang-flag {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+.lang-option .lang-opt-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-main, #333);
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .lang-float {
+        left: 10px;
+        top: 78px;
+    }
+    .lang-current {
+        padding: 8px 12px;
+        min-width: 130px;
+    }
+    .lang-dropdown {
+        width: 130px;
+    }
+}
+
+</style>
+
+        <!-- Landing Page Reviews -->
+        <div class="reviews-section">
+            <h2>Travellers Love Gibaso</h2>
+            <p class="reviews-subtitle">Join 200+ happy explorers who travel with purpose</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">200+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Gibaso Safaris gave us more than a trip — they gave us a purpose. Every moment felt connected to the land and its people.”</blockquote>
+                    <div class="review-author">The Andersens</div>
+                    <div class="review-trip">Family Safari • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“From the Serengeti to Stone Town, every detail was perfect. And knowing our trip supported conservation made it even better.”</blockquote>
+                    <div class="review-author">Priya & Arun</div>
+                    <div class="review-trip">Honeymoon Safari • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“I’ve travelled Africa widely, but Gibaso’s walking safari was the most authentic experience I’ve ever had.”</blockquote>
+                    <div class="review-author">Dr. K. Müller</div>
+                    <div class="review-trip">Walking Safari • July 2026</div>
+                </div>
+            </div>
+            <div class="review-cta">
+                <p>See why travellers choose to explore with purpose.</p>
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn">Start Your Journey</a>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- ABOUT US PAGE VIEW -->
+    <div id="about-page" class="page-section">
+        <section class="about-section">
+            <div class="about-header">
+                <h1>Our Story</h1>
+            </div>
+
+            <div class="about-story">
+                <p>Gibaso Safaris was born from a simple question:</p>
+                <p style="font-weight: 700; font-style: italic; color: var(--accent-color); margin: 1rem 0; font-size: 1.2rem;">"What if tourism could give back as much as it takes?"</p>
+                <p>The name Gibaso reflects our commitment to Give Back to Society — however our responsibility goes further. We believe giving back must include the land beneath our feet, the wildlife that defines Tanzania, and the living systems that connect us all.</p>
+                
+                <div class="triple-c-box">
+                    <h4>Our Triple C Philosophy</h4>
+                    <ul>
+                        <li>Care for People.</li>
+                        <li>Care for the Earth.</li>
+                        <li>Care for the Biosphere.</li>
+                    </ul>
+                </div>
+
+                <p>Every safari is an opportunity to create memories, build connections, and contribute to something greater. Because Tanzania is not just a destination — it is home. And when you travel with Gibaso Safaris, you don’t just discover Tanzania; you become part of its story.</p>
+                
+                <p style="margin-top: 2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color);">Gibaso Safaris — Explore Tanzania. Give Back.</p>
+            </div>
+
+            <!-- Highlight Grid -->
+            <div class="about-grid">
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Mount Kilimanjaro</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Ngorongoro Crater</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Serengeti Migration</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Selous Wilderness</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Fly-In Safaris</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page Reviews -->
+        <div class="reviews-section">
+            <h2>What Our Travellers Say</h2>
+            <p class="reviews-subtitle">Our story is best told by those who’ve lived it</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">200+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Learning about Gibaso’s Triple C philosophy made the trip even more meaningful. You can feel the difference.”</blockquote>
+                    <div class="review-author">Sophie L.</div>
+                    <div class="review-trip">Cultural Journey • August 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“The team’s passion for Tanzania is contagious. Our guide grew up near Tarangire and it showed in every story.”</blockquote>
+                    <div class="review-author">Marco B.</div>
+                    <div class="review-trip">Wildlife Safari • July 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“This is what travel should be — honest, respectful, and deeply rewarding. We’ll be back.”</blockquote>
+                    <div class="review-author">Yuki & Kenji</div>
+                    <div class="review-trip">Combined Safari & Zanzibar • June 2026</div>
+                </div>
+            </div>
+            <div class="review-cta">
+                <p>Join the community of purpose-driven travellers.</p>
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn">Plan Your Trip</a>
+            </div>
+        </div>
+
+                <!-- Subscription Promo Section -->
+        <div class="promo-banner-container">
+            <div class="promo-box">
+                <div class="promo-img-side"></div>
+                <div class="promo-form-side">
+                    <h3>Subscribe to save USD $100 on your next trip^</h3>
+                    <p>We'll email your promo code along with adventure, inspiration, deals and more. <a href="javascript:void(0);">Terms and conditions</a> apply.</p>
+                    <form onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First name <span>*</span></label>
+                                <input type="text" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email <span>*</span></label>
+                                <input type="email" required>
+                            </div>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="privacy" required>
+                            <label for="privacy">I have read and agree to the <a href="javascript:void(0);">privacy policy</a>*</label>
+                        </div>
+                        <button type="submit" class="promo-btn">Send my promo code</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHAT WE OFFER PAGE VIEW (Linked from Footer) -->
+    <div id="offer-page" class="page-section">
+        <section class="info-page-section">
+            <h1>What We Offer</h1>
+            <p>We proudly offer one of the widest selections of safari experiences in Tanzania. From small‑group adventures to tailor‑made journeys, you’ll find wildlife, family, cultural, and walking trips crafted to perfection.</p>
+            <p>Our holidays are designed by expert local partners who understand Tanzania deeply. Every itinerary is built to give you a richer, more meaningful experience — and every journey directly supports local communities, conservation efforts, and nature preservation.</p>
+            <p>We carefully handpick who we work with, and many of our trips can only be found here.</p>
+            <div style="margin-top: 3rem;">
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn">Plan Your Journey With Us</a>
+            </div>
+        <div class="reviews-section" style="margin-top: 3rem;">
+            <h2 class="section-title" style="color: var(--accent-color);">What Our Travellers Say</h2>
+            <p class="reviews-subtitle">Real stories from real adventurers who chose Gibaso Safaris</p>
+            <div class="reviews-stats">
+                <div class="review-stat">
+                    <span class="review-stat-number">4.6</span>
+                    <span class="review-stat-label">Average Rating</span>
+                </div>
+                <div class="review-stat">
+                    <span class="review-stat-number">220+</span>
+                    <span class="review-stat-label">Happy Travellers</span>
+                </div>
+                <div class="review-stat">
+                    <span class="review-stat-number">98%</span>
+                    <span class="review-stat-label">Recommend Us</span>
+                </div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-quote">&quot;The range of experiences Gibaso offers is unmatched. From the Serengeti to Zanzibar, every detail was perfect.&quot;</p>
+                    <p class="review-author">&mdash; Sarah M., UK</p>
+                    <p class="review-trip">Classic Tanzania Safari</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-quote">&quot;We did both a wildlife safari and a cultural visit. The variety made our trip extraordinary.&quot;</p>
+                    <p class="review-author">&mdash; Kenji T., Japan</p>
+                    <p class="review-trip">Cultural &amp; Wildlife Combo</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-quote">&quot;Every single offering felt handpicked and genuine. Not a cookie-cutter trip at all.&quot;</p>
+                    <p class="review-author">&mdash; Lisa R., Australia</p>
+                    <p class="review-trip">Tailor-Made Journey</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn" style="background: var(--accent-color); color: var(--primary-color);">Plan Your Safari</a>
+            </div>
+        </div>
+        </section>
+    </div>
+
+    <!-- WHY WE EXIST PAGE VIEW (Linked from Footer) -->
+    <div id="purpose-page" class="page-section">
+        <section class="info-page-section">
+            <h1>Why We Exist</h1>
+            <p>At Gibaso Safaris, everything we do is guided by a clear mission and a bold vision. We believe tourism should give back more than it takes — to communities, to the land, and to the living systems that make Tanzania extraordinary.</p>
+            <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem;">
+                <a href="javascript:void(0);" onclick="switchPage('mission')" class="btn" style="flex: 1; min-width: 200px; text-align: center; background: var(--accent-color); color: var(--primary-color); font-weight: 700; padding: 1rem 2rem;">Our Mission →</a>
+                <a href="javascript:void(0);" onclick="switchPage('vision')" class="btn" style="flex: 1; min-width: 200px; text-align: center; background: var(--accent-color); color: var(--primary-color); font-weight: 700; padding: 1rem 2rem;">Our Vision →</a>
+            </div>
+        <div class="reviews-section" style="margin-top: 3rem;">
+            <h2 class="section-title" style="color: var(--accent-color);">Travellers Who Share Our Values</h2>
+            <p class="reviews-subtitle">Our community believes travel should give back</p>
+            <div class="reviews-stats">
+                <div class="review-stat">
+                    <span class="review-stat-number">4.6</span>
+                    <span class="review-stat-label">Average Rating</span>
+                </div>
+                <div class="review-stat">
+                    <span class="review-stat-number">220+</span>
+                    <span class="review-stat-label">Happy Travellers</span>
+                </div>
+                <div class="review-stat">
+                    <span class="review-stat-number">98%</span>
+                    <span class="review-stat-label">Recommend Us</span>
+                </div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-quote">&quot;Knowing my trip supported local communities made every moment more meaningful.&quot;</p>
+                    <p class="review-author">&mdash; Anna K., Germany</p>
+                    <p class="review-trip">Community Impact Safari</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-quote">&quot;You can see the Triple C philosophy in action &mdash; from the guides to the camps.&quot;</p>
+                    <p class="review-author">&mdash; David W., Canada</p>
+                    <p class="review-trip">Conservation Safari</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-quote">&quot;Gibaso proves that responsible tourism isn't a buzzword &mdash; it's how they operate.&quot;</p>
+                    <p class="review-author">&mdash; Priya S., India</p>
+                    <p class="review-trip">Eco-Walking Safari</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn" style="background: var(--accent-color); color: var(--primary-color);">Join Our Mission</a>
+            </div>
+        </div>
+        </section>
+    </div>
+
+
+    <!-- OUR MISSION FULL PAGE -->
+    <div id="mission-page" class="page-section">
+        <section class="about-section">
+            <div class="about-header">
+                <h1>Our Mission</h1>
+            </div>
+
+            <div class="about-story">
+                <p>At Gibaso Safaris, our mission is to deliver differentiated, high-value Tanzanian travel itineraries anchored by our proprietary Triple C operational framework.</p>
+
+                <div class="triple-c-box">
+                    <h4>Our Triple C Operational Framework</h4>
+                    <ul>
+                        <li><strong>Care for People:</strong> Cultivating high-impact local partnerships and generating sustainable socioeconomic value and employment opportunities within host communities.</li>
+                        <li><strong>Care for the Earth:</strong> Enforcing rigorous environmental accountability across all logistics to minimize operational footprint and protect regional natural assets.</li>
+                        <li><strong>Care for the Biosphere:</strong> Strategically reinvesting in the preservation of interconnected ecosystems and biodiversity networks essential to regional ecological stability.</li>
+                    </ul>
+                </div>
+
+                <p>Through responsible market positioning, strategic regional alliances, and targeted community development, we guarantee that every commercial journey generates measurable, positive net returns beyond the point of service delivery.</p>
+
+                <p style="font-weight: 700; font-style: italic; color: var(--accent-color); margin: 1.5rem 0;">We don't just move travelers through Tanzania — we connect them to the destination through high-integrity operations that give back to the source.</p>
+
+                <p style="margin-top: 2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color);">Gibaso Safaris — Explore Tanzania. Give Back.</p>
+            </div>
+
+            <!-- Highlight Grid -->
+            <div class="about-grid">
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Walking Safari</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1515658323406-25d61c141a6e?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Cultural Immersion</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Conservation</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Fly-In Safaris</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Kilimanjaro</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mission Page Reviews -->
+        <div class="reviews-section">
+            <h2>Travellers Who Share Our Values</h2>
+            <p class="reviews-subtitle">Our community believes travel should give back</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">220+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Knowing my trip supported local communities made every moment more meaningful.”</blockquote>
+                    <div class="review-author">Anna K., Germany</div>
+                    <div class="review-trip">Community Impact Safari • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“You can see the Triple C philosophy in action — from the guides to the camps.”</blockquote>
+                    <div class="review-author">David W., Canada</div>
+                    <div class="review-trip">Conservation Safari • July 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Gibaso proves that responsible tourism isn’t a buzzword — it’s how they operate.”</blockquote>
+                    <div class="review-author">Priya S., India</div>
+                    <div class="review-trip">Eco-Walking Safari • August 2026</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OUR VISION FULL PAGE -->
+    <div id="vision-page" class="page-section">
+        <section class="about-section">
+            <div class="about-header">
+                <h1>Our Vision</h1>
+            </div>
+
+            <div class="about-story">
+                <p>To be a premier, market-leading Tanzanian safari enterprise that synergizes commercial excellence with sustainable impact — delivering world-class travel experiences while safeguarding local communities, preserving regional ecosystems, and driving long-term environmental stewardship.</p>
+
+                <p>We envision a scalable economic model where every operational itinerary yields dual value: high-yield satisfaction for the traveler and sustainable capital growth for the local stakeholders, regional assets, and wildlife populations that anchor our market.</p>
+
+                <div class="triple-c-box">
+                    <h4>Our Vision Pillars</h4>
+                    <ul>
+                        <li><strong>Community Prosperity:</strong> Every safari creates jobs, supports local businesses, and funds education and healthcare in host communities.</li>
+                        <li><strong>Ecosystem Preservation:</strong> We reinvest in wildlife corridors, anti-poaching initiatives, and habitat restoration across Tanzania’s most fragile ecosystems.</li>
+                        <li><strong>Traveller Transformation:</strong> We don’t just show guests Tanzania — we change how they see the world, turning tourists into ambassadors for responsible travel.</li>
+                    </ul>
+                </div>
+
+                <p style="font-weight: 700; font-style: italic; color: var(--accent-color); margin: 1.5rem 0;">Our vision is not just about safaris — it’s about building a future where tourism is the greatest force for good in Tanzania.</p>
+
+                <p style="margin-top: 2rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color);">Gibaso Safaris — Explore Tanzania. Give Back.</p>
+            </div>
+
+            <!-- Highlight Grid -->
+            <div class="about-grid">
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1534567153574-2b12153a87f0?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Serengeti Migration</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Ngorongoro Crater</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Selous Wilderness</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Family Safari</h3>
+                    </div>
+                </div>
+
+                <div class="overlay-card" style="background-image: url('https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=600&q=80');">
+                    <div class="card-overlay">
+                        <h3>Mount Kilimanjaro</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vision Page Reviews -->
+        <div class="reviews-section">
+            <h2>Travellers Who Believe in Our Vision</h2>
+            <p class="reviews-subtitle">A growing community of explorers who travel with purpose</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">220+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“This is the future of travel. Every dollar I spent felt like an investment in Tanzania’s future.”</blockquote>
+                    <div class="review-author">Marcus T., USA</div>
+                    <div class="review-trip">Vision Safari • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“I came for the wildlife but left with a deep understanding of why conservation matters.”</blockquote>
+                    <div class="review-author">Sophie L., France</div>
+                    <div class="review-trip">Ecosystem Safari • July 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Gibaso’s vision is bold and real. I saw it in every camp, every guide, every community we visited.”</blockquote>
+                    <div class="review-author">The Nakamura Family, Japan</div>
+                    <div class="review-trip">Community & Wildlife • August 2026</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CONTACT US PAGE VIEW -->
+    <div id="contact-page" class="page-section">
+        <div class="contact-section">
+            <h2 class="contact-title">Contact Us</h2>
+
+            <!-- Contact Cards Top Row -->
+            <div class="contact-info-grid">
+                <!-- Call Us Box -->
+                <div class="contact-card-box">
+                    <div class="contact-card-header">
+                        <div class="contact-icon">&#9742;</div>
+                        <h3>CALL US: 010000000</h3>
+                
+        
+    </div>
+                    <p>No queues or robots – just passionate travellers ready to help you. See our <a href="javascript:void(0);">opening hours</a>.</p>
+                    <div class="country-note">
+                        <span>&#127467;&#127437;</span>
+                        <div>If you're in the <strong>GERMANY</strong> you can call on <strong>+49 1578 4248398</strong> or <a href="javascript:void(0);">book a callback</a></div>
+                    </div>
+                    <div class="country-note" style="margin-top: 1rem;">
+                        <span>&#127758;</span>
+                        <div>From everywhere else see our <a href="javascript:void(0);">international phone numbers</a></div>
+                    </div>
+                </div>
+
+                <!-- Email Us Box -->
+                <div class="contact-card-box">
+                    <div class="contact-card-header">
+                        <div class="contact-icon">&#9993;</div>
+                        <h3>EMAIL US</h3>
+                    </div>
+                    <p><a href="mailto:support@gibasotravel.com" style="font-size: 1.1rem;">support@gibasotravel.com</a></p>
+                    <p style="margin-top: 1.5rem;">Tell us about your next adventure and we will be delighted to help. Or message us on <a href="javascript:void(0);">WhatsApp</a></p>
+                </div>
+            </div>
+
+            <!-- Contact Form Box -->
+            <div class="contact-form-container">
+                <div class="contact-card-header">
+                    <div class="contact-icon">&#9998;</div>
+                    <h3>CONTACT FORM</h3>
+                </div>
+
+                <form onsubmit="event.preventDefault(); alert('Your enquiry has been sent successfully!');">
+                    <div class="form-section-title">About Your Trip</div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Where?</label>
+                            <input type="text">
+                        </div>
+                        <div class="form-group">
+                            <label>When?</label>
+                            <input type="text">
+                        </div>
+                    </div>
+
+                    <div class="form-group-full">
+                        <label style="font-weight:600; font-size:0.9rem; display:block; margin-bottom:0.3rem;">What would you like to do? Anything else you'd like to tell us?</label>
+                        <textarea rows="5" placeholder="More details help us find your dream holiday" style="width:100%; padding:0.75rem; border:1px solid #ccc; border-radius:4px;"></textarea>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Style of travel?</label>
+                            <select>
+                                <option>Please select style of travel</option>
+                                <option>Wildlife safaris</option>
+                                <option>Mountain climbing</option>
+                                <option>Cultural tours</option>
+                                <option>Beach tours</option>
+                                <option>Private, tailor made itinerary</option>
+                                <option>Small group tour</option>
+                                <option>Accommodation only</option>
+                                <option>I don't know</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Budget per person?</label>
+                            <input type="text">
+                        </div>
+                    </div>
+
+                    <div class="form-section-title">About You</div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>First name: <span>*</span></label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Surname: <span>*</span></label>
+                            <input type="text" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label>Email: <span>*</span></label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telephone:</label>
+                            <input type="tel">
+                        </div>
+                    </div>
+
+                    <div class="form-row-2" style="align-items: flex-end;">
+                        <div class="form-group">
+                            <label>How many people? (Any children?)</label>
+                            <input type="text">
+                        </div>
+                        <div>
+                            <button type="submit" class="custom-submit-btn">SEND MY ENQUIRY</button>
+                        </div>
+                    </div>
+                    <div class="required-note">* Required please</div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HOLIDAY TYPES PAGE ===== -->
+    <div id="holiday-types-page" class="page-section">
+        <section class="landing-feature-section" style="min-height: 50vh;">
+            <div class="landing-feature-bg" style="background-image: url('https://images.unsplash.com/photo-1580686803023-f221abbe6e27?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="landing-feature-overlay"></div>
+            <div class="landing-feature-content">
+                <span class="feature-emoji">🌍</span>
+                <h2>Holiday Types</h2>
+                <h3>Explore Tanzania Your Way</h3>
+                <p>Discover a diverse portfolio of safari experiences crafted to match every traveler’s style. From classic wildlife adventures to cultural journeys, family‑friendly escapes, and immersive walking safaris, each holiday type is designed to deliver meaningful connections with Tanzania’s landscapes, people, and wildlife.</p>
+                <p class="feature-tagline">Every itinerary reflects our Triple C philosophy — Care for People, Care for the Earth, Care for the Biosphere.</p>
+                <div class="triple-c-badge">🌿 Triple C Certified</div>
+            </div>
+        </section>
+        <div class="holiday-types-grid" style="margin: 3rem auto; padding: 0 2rem; max-width: 1100px;">
+            <div class="holiday-type-card">
+                <div class="holiday-type-card-bg" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="holiday-type-card-icon">🦁</div>
+                <div class="holiday-type-card-overlay">
+                    <h4>Wildlife Safari</h4>
+                    <p>Classic game drives through the Serengeti, Ngorongoro & Tarangire with expert local guides.</p>
+                </div>
+            </div>
+            <div class="holiday-type-card">
+                <div class="holiday-type-card-bg" style="background-image: url('https://images.unsplash.com/photo-1515658323406-25d61c141a6e?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="holiday-type-card-icon">🏕️</div>
+                <div class="holiday-type-card-overlay">
+                    <h4>Cultural Journeys</h4>
+                    <p>Immerse in Maasai traditions, local markets & community-led tourism that keeps benefits on the ground.</p>
+                </div>
+            </div>
+            <div class="holiday-type-card">
+                <div class="holiday-type-card-bg" style="background-image: url('https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="holiday-type-card-icon">👪</div>
+                <div class="holiday-type-card-overlay">
+                    <h4>Family Friendly</h4>
+                    <p>Safe, engaging adventures designed for all ages with flexible pacing & child-friendly activities.</p>
+                </div>
+            </div>
+            <div class="holiday-type-card">
+                <div class="holiday-type-card-bg" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="holiday-type-card-icon">🚶</div>
+                <div class="holiday-type-card-overlay">
+                    <h4>Walking Safari</h4>
+                    <p>Step off the vehicle and into the bush with guided walking safaris through untouched wilderness.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Reviews -->
+        <div class="reviews-section">
+            <h2>What Our Travellers Say</h2>
+            <p class="reviews-subtitle">Real stories from real explorers who chose to travel with purpose</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">200+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“The wildlife safari exceeded every expectation. Our guide knew every animal by name and we felt truly connected to the land.”</blockquote>
+                    <div class="review-author">Sarah M.</div>
+                    <div class="review-trip">Wildlife Safari • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Spending time with the Maasai community changed how I see travel. This wasn’t tourism — it was connection.”</blockquote>
+                    <div class="review-author">James K.</div>
+                    <div class="review-trip">Cultural Journey • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Our kids still talk about the elephants and the campfire stories. A family trip we’ll never forget.”</blockquote>
+                    <div class="review-author">The Larsens</div>
+                    <div class="review-trip">Family Safari • June 2026</div>
+                </div>
+            </div>
+            <div class="review-cta">
+                <p>Join hundreds of travellers who chose to explore with purpose.</p>
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn">Start Your Journey</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LAST MINUTE PAGE ===== -->
+    <div id="last-minute-page" class="page-section">
+        <section class="landing-feature-section" style="min-height: 50vh;">
+            <div class="landing-feature-bg" style="background-image: url('https://www.journeyera.com/wp-content/uploads/2021/04/mount-meru-waterfall-hike-tanzania-09297.jpg');"></div>
+            <div class="landing-feature-overlay"></div>
+            <div class="landing-feature-content">
+                <span class="feature-emoji">⚡</span>
+                <h2>Last Minute</h2>
+                <h3>Spontaneous Adventures, Responsible Impact</h3>
+                <p>Whether you’re seizing a sudden travel window or craving an unplanned escape, our last‑minute safaris offer exceptional value without compromising quality or sustainability. These curated options provide fast‑track access to unforgettable experiences while still supporting local communities and protecting the ecosystems you explore.</p>
+                <p class="feature-tagline">Travel now, give back now.</p>
+            </div>
+        </section>
+        <div class="dual-card-row" style="margin: 3rem auto; padding: 0 2rem; max-width: 1100px;">
+            <div class="dual-card">
+                <div class="dual-card-bg" style="background-image: url('https://www.journeyera.com/wp-content/uploads/2021/04/mount-meru-waterfall-hike-tanzania-09297.jpg');"></div>
+                <div class="dual-card-badge">⚡ Last Minute</div>
+                <div class="dual-card-overlay">
+                    <h4>Mount Meru Waterfall Trail</h4>
+                    <p>Hike the Napuru waterfall route near Arusha — a hidden gem with cascading falls, lush forest, and community-guided trails.</p>
+                </div>
+            </div>
+            <div class="dual-card">
+                <div class="dual-card-bg" style="background-image: url('https://www.shadowsofafrica.com/media/catalog/product/cache/1/image/900x/040ec09b1e35df139433887a97daa66f/z/a/zanzibar-stone-town.jpg');"></div>
+                <div class="dual-card-badge">⚡ Last Minute</div>
+                <div class="dual-card-overlay">
+                    <h4>Zanzibar Stone Town Escape</h4>
+                    <p>Wander the UNESCO World Heritage alleys of Stone Town — spice markets, carved doors, and Indian Ocean sunsets await.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Reviews -->
+        <div class="reviews-section">
+            <h2>What Our Travellers Say</h2>
+            <p class="reviews-subtitle">Real stories from real explorers who chose to travel with purpose</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">200+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Booked just 10 days before departure. The Mount Meru waterfall hike was magical — best spontaneous decision ever.”</blockquote>
+                    <div class="review-author">Anna P.</div>
+                    <div class="review-trip">Mount Meru Trail • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Stone Town at sunset was like stepping into another century. Gibaso handled everything flawlessly even at short notice.”</blockquote>
+                    <div class="review-author">Marcus D.</div>
+                    <div class="review-trip">Zanzibar Escape • July 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“We decided last minute to add a safari extension and it was the highlight of our honeymoon. Absolutely unforgettable.”</blockquote>
+                    <div class="review-author">Claire & Tom</div>
+                    <div class="review-trip">Last Minute Safari • June 2026</div>
+                </div>
+            </div>
+            <div class="review-cta">
+                <p>Don’t wait — your next adventure is just a booking away.</p>
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn">Book Last Minute</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== OFFERS PAGE ===== -->
+    <div id="offers-page" class="page-section">
+        <section class="landing-feature-section" style="min-height: 50vh;">
+            <div class="landing-feature-bg" style="background-image: url('https://images.unsplash.com/photo-1547471080-7cc2caa01a7e?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="landing-feature-overlay"></div>
+            <div class="landing-feature-content">
+                <span class="feature-emoji">💰</span>
+                <h2>Offers</h2>
+                <h3>Purpose‑Driven Value for Every Traveler</h3>
+                <p>Our offers are designed to make responsible travel more accessible. Enjoy seasonal savings, exclusive partner deals, and added‑value packages that enhance your journey while ensuring your investment supports conservation, community development, and ethical tourism practices.</p>
+                <p class="feature-tagline">Better prices. Greater impact.</p>
+            </div>
+        </section>
+        <div class="info-page-section" style="margin-top: 3rem;">
+            <h1>Current Offers</h1>
+            <p>Take advantage of our curated seasonal deals and partner-exclusive packages. Every offer is designed to make responsible travel more accessible while ensuring your journey supports the communities and ecosystems you visit.</p>
+            <div style="margin-top:2rem;">
+                <div style="background:rgba(0,0,0,0.2);border:1px solid rgba(212,163,115,0.3);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;">
+                    <h4 style="color:var(--accent-color);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">🌿 Early Bird — Save 15%</h4>
+                    <p style="color:#bbb;font-size:0.9rem;line-height:1.6;">Book 90+ days in advance and save 15% on any safari package. Your early commitment helps us plan sustainably and reduce waste.</p>
+                </div>
+                <div style="background:rgba(0,0,0,0.2);border:1px solid rgba(212,163,115,0.3);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;">
+                    <h4 style="color:var(--accent-color);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">👫 Group Discount — Save 10%</h4>
+                    <p style="color:#bbb;font-size:0.9rem;line-height:1.6;">Travelling with 4+ people? Enjoy 10% off your entire booking. Shared journeys create deeper connections and lighter footprints.</p>
+                </div>
+                <div style="background:rgba(0,0,0,0.2);border:1px solid rgba(212,163,115,0.3);border-radius:10px;padding:1.5rem;margin-bottom:1.5rem;">
+                    <h4 style="color:var(--accent-color);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.5rem;">✈️ Subscribe & Save USD $100</h4>
+                    <p style="color:#bbb;font-size:0.9rem;line-height:1.6;">Join our mailing list and receive a USD $100 promo code for your first trip. Plus get insider access to flash deals and new itineraries.</p>
+                </div>
+            </div>
+        </div>
+        <!-- Reviews -->
+        <div class="reviews-section">
+            <h2>What Our Travellers Say</h2>
+            <p class="reviews-subtitle">Real stories from real explorers who chose to travel with purpose</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">200+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“The early bird discount made our dream safari possible. And knowing the savings still went to community projects made it even sweeter.”</blockquote>
+                    <div class="review-author">David L.</div>
+                    <div class="review-trip">Serengeti Safari • July 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Group travel with Gibaso was seamless. The 10% discount was great, but the shared memories were priceless.”</blockquote>
+                    <div class="review-author">Nguyen Family</div>
+                    <div class="review-trip">Family Safari • August 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Used the subscriber promo code on my first trip and now I’m hooked. Already planning my return.”</blockquote>
+                    <div class="review-author">Emily R.</div>
+                    <div class="review-trip">Tarangire Explorer • June 2026</div>
+                </div>
+            </div>
+            <div class="review-cta">
+                <p>Don’t miss out — grab your offer and start exploring.</p>
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn">Claim Your Offer</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== TRAVEL GUIDES PAGE ===== -->
+    <div id="travel-guides-page" class="page-section">
+        <section class="landing-feature-section" style="min-height: 50vh;">
+            <div class="landing-feature-bg" style="background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=1920&q=80');"></div>
+            <div class="landing-feature-overlay"></div>
+            <div class="landing-feature-content">
+                <span class="feature-emoji">📘</span>
+                <h2>Travel Guides</h2>
+                <h3>Your Trusted Companion to Tanzania</h3>
+                <p>Navigate Tanzania with confidence through our expertly crafted travel guides. From wildlife calendars and park insights to cultural etiquette, packing tips, and sustainability advice, our guides help you prepare for a journey that is enriching, respectful, and deeply connected to the places you visit.</p>
+                <p class="feature-tagline">Travel informed. Travel responsibly. Travel with purpose.</p>
+            </div>
+        </section>
+        <div class="guides-grid" style="margin: 3rem auto; padding: 0 2rem; max-width: 1100px;">
+            <div class="guide-card">
+                <span class="guide-card-icon">📅</span>
+                <h5>Wildlife Calendar</h5>
+                <p>Month‑by‑month guide to the Great Migration, calving season, river crossings & best wildlife viewing windows.</p>
+                <a href="javascript:void(0);">Read Guide →</a>
+            </div>
+            <div class="guide-card">
+                <span class="guide-card-icon">🏞️</span>
+                <h5>Park Insights</h5>
+                <p>Deep dives into Serengeti, Ngorongoro, Tarangire, Selous & Ruaha — what makes each park unique.</p>
+                <a href="javascript:void(0);">Read Guide →</a>
+            </div>
+            <div class="guide-card">
+                <span class="guide-card-icon">👭</span>
+                <h5>Cultural Etiquette</h5>
+                <p>How to engage respectfully with Maasai, Hadzabe & local communities — photography, greetings & customs.</p>
+                <a href="javascript:void(0);">Read Guide →</a>
+            </div>
+            <div class="guide-card">
+                <span class="guide-card-icon">🎓</span>
+                <h5>Packing Tips</h5>
+                <p>What to bring for safari, Zanzibar & Kilimanjaro — lightweight, practical & climate‑smart essentials.</p>
+                <a href="javascript:void(0);">Read Guide →</a>
+            </div>
+            <div class="guide-card">
+                <span class="guide-card-icon">🌏</span>
+                <h5>Sustainability Guide</h5>
+                <p>How to minimize your footprint, support local economies & travel with the Triple C mindset.</p>
+                <a href="javascript:void(0);">Read Guide →</a>
+            </div>
+            <div class="guide-card">
+                <span class="guide-card-icon">🗺️</span>
+                <h5>Safety & Health</h5>
+                <p>Vaccinations, travel insurance, malaria awareness & staying safe on safari — practical, honest advice.</p>
+                <a href="javascript:void(0);">Read Guide →</a>
+            </div>
+        </div>
+        <!-- Reviews -->
+        <div class="reviews-section">
+            <h2>What Our Travellers Say</h2>
+            <p class="reviews-subtitle">Real stories from real explorers who chose to travel with purpose</p>
+            <div class="reviews-stats">
+                <div class="review-stat"><div class="review-stat-number">4.6</div><div class="review-stat-label">Average Rating</div></div>
+                <div class="review-stat"><div class="review-stat-number">200+</div><div class="review-stat-label">Happy Travellers</div></div>
+                <div class="review-stat"><div class="review-stat-number">98%</div><div class="review-stat-label">Would Recommend</div></div>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“The wildlife calendar guide helped us pick the perfect month. We saw the river crossing and it was breathtaking.”</blockquote>
+                    <div class="review-author">Raj P.</div>
+                    <div class="review-trip">Serengeti Migration • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“The cultural etiquette guide was so helpful. I felt confident and respectful visiting Maasai villages for the first time.”</blockquote>
+                    <div class="review-author">Lisa T.</div>
+                    <div class="review-trip">Cultural Journey • June 2026</div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <blockquote>“Packing tips saved me from overpacking. Everything I needed, nothing I didn’t. So practical and thoughtful.”</blockquote>
+                    <div class="review-author">Michael S.</div>
+                    <div class="review-trip">Kilimanjaro Trek • June 2026</div>
+                </div>
+            </div>
+            <div class="review-cta">
+                <p>Get prepared — explore our guides before your next adventure.</p>
+                <a href="javascript:void(0);" onclick="switchPage('contact')" class="btn">Plan Your Trip</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Compact Black Footer matching the requested column structure & Mt. Kilimanjaro circular image -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col footer-about-col">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="javascript:void(0);" onclick="switchPage('about')">About us</a></li>
+                    <li><a href="javascript:void(0);" onclick="switchPage('mission')">Our mission</a></li>
+                    <li><a href="javascript:void(0);" onclick="switchPage('vision')">Our vision</a></li>
+                    <li><a href="javascript:void(0);" onclick="switchPage('about')">Founder's story</a></li>
+                </ul>
+                
+                
+            </div>
+            <div class="footer-col">
+                <h4>Your Holiday</h4>
+                <ul>
+                    <li><a href="javascript:void(0);" onclick="switchPage('contact')">Contact us</a></li>
+                    <li><a href="javascript:void(0);" onclick="switchPage('offer')">What we offer</a></li>
+                    <li><a href="javascript:void(0);">Reviews</a></li>
+                    <li><a href="javascript:void(0);">Claim your free gift</a></li>
+                    <li><a href="javascript:void(0);">Loyalty discount</a></li>
+                    <li><a href="javascript:void(0);">Financial protection</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Read More</h4>
+                <ul>
+                    <li><a href="javascript:void(0);">Impact report</a></li>
+                    <li><a href="javascript:void(0);">Blog</a></li>
+                    <li><a href="javascript:void(0);">Newsletter sign up</a></li>
+                    <li><a href="javascript:void(0);">Terms and conditions</a></li>
+                    <li><a href="javascript:void(0);">Privacy policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-img-col">
+                <div class="footer-kili-wrapper">
+                    <img src="https://cdn.oreateai.com/aiimage/upload/8ba9fc4379f62e2fe30bb8c7/54e1ca62a898dedab5007766efb33c76.webp" alt="Mount Kilimanjaro">
+                    <div class="footer-kili-strikethrough"><span>Gibaso</span></div>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Gibaso Safaris (gibasosafaris.com). Giving back to the society. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- Floating Communication Dock -->
+    <div class="float-dock" id="floatDock">
+
+        <!-- Channel buttons (hidden by default) -->
+        <div class="float-channels" id="floatChannels">
+            <a href="https://wa.me/255694141243" target="_blank" rel="noopener" class="float-channel-btn float-whatsapp" aria-label="WhatsApp">
+                <span class="float-channel-label">WhatsApp</span>
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.09.545 4.083 1.505 5.814L0 24l6.335-1.652A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75c-2.09 0-4.083-.545-5.814-1.505L3 22.5l1.245-4.52A9.95 9.95 0 012.25 12c0-5.385 4.365-9.75 9.75-9.75S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+            </a>
+            <a href="tel:+255694141243" class="float-channel-btn float-phone" aria-label="Call us">
+                <span class="float-channel-label">Call us</span>
+                <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.36.03.76-.24 1.02l-2.2 2.2z"/></svg>
+            </a>
+            <a href="mailto:support@gibasotravel.com" class="float-channel-btn float-email" aria-label="Email us">
+                <span class="float-channel-label">Email us</span>
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+            <a href="javascript:void(0);" class="float-channel-btn float-instagram" aria-label="Instagram" onclick="window.open('https://instagram.com/gibasosafaris','_blank')">
+                <span class="float-channel-label">Instagram</span>
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.773 1.692 4.92 4.92.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.92-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.25-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.661-4.771 4.919-4.919 1.266-.058 1.645-.07 4.849-.07zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="javascript:void(0);" class="float-channel-btn float-location" aria-label="Our location" onclick="switchPage('contact')">
+                <span class="float-channel-label">Our location</span>
+                <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+            </a>
+            <a href="javascript:void(0);" class="float-channel-btn float-tiktok" aria-label="TikTok" onclick="window.open('https://tiktok.com/@gibasosafaris','_blank')">
+                <span class="float-channel-label">TikTok</span>
+                <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 00-.79-.05A6.34 6.34 0 003.15 15.2a6.34 6.34 0 0010.86 4.46V20h3.45v-1.31a4.85 4.85 0 002.13-3.99V6.69h-3.45z"/></svg>
+            </a>
+            <a href="javascript:void(0);" class="float-channel-btn float-youtube" aria-label="YouTube" onclick="window.open('https://youtube.com/@gibasosafaris','_blank')">
+                <span class="float-channel-label">YouTube</span>
+                <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.503 3.546 12 3.546 12 3.546s-7.503 0-9.376.504A3.016 3.016 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.873.504 9.376.504 9.376.504s7.503 0 9.376-.504a3.016 3.016 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+        </div>
+
+        <!-- Main chat toggle -->
+        <button class="float-chat-toggle" id="floatChatToggle" aria-label="Message us">
+            <span class="float-tooltip">Message us</span>
+            <span class="float-badge">1</span>
+            <span class="float-icon-open"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg></span>
+            <span class="float-icon-close" style="display:none"><svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></span>
+        </button>
+
+        <!-- Back to top -->
+        <button class="float-back-top" id="floatBackTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+            <svg viewBox="0 0 24 24"><path d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg>
+        </button>
+    </div>
+
+    <!-- Quick contact form panel -->
+    <div class="float-contact-panel" id="floatContactPanel">
+        <div class="float-contact-panel-header">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H5.17L4 17.17V4h16v12z"/><path d="M7 9h2v2H7zm4 0h2v2h-2zm4 0h2v2h-2z"/></svg>_H
+            <h3>Message us</h3>
+        </div>
+        <div class="float-contact-panel-body">
+            <p>Hi there! Planning your next safari adventure? Drop us a message and we will get back to you as soon as possible.</p>
+            <input type="text" placeholder="Your name" id="floatName">
+            <input type="email" placeholder="Your email" id="floatEmail">
+            <textarea placeholder="Tell us about your dream safari..." id="floatMessage"></textarea>
+            <button class="float-contact-send" onclick="sendFloatMessage()">Send Message</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('.footer-expand-link');
+            if (link) {
+                e.preventDefault();
+                const targetId = link.getAttribute('data-target');
+                const panel = document.getElementById(targetId);
+                // Close other panels
+                document.querySelectorAll('.footer-expand-panel.open').forEach(p => {
+                    if (p !== panel) p.classList.remove('open');
+                });
+                document.querySelectorAll('.footer-expand-link.open').forEach(l => {
+                    if (l !== link) l.classList.remove('open');
+                    l.innerHTML = l.innerHTML.replace(' ▼', ' ▶');
+                });
+                // Toggle this panel
+                panel.classList.toggle('open');
+                link.classList.toggle('open');
+                if (panel.classList.contains('open')) {
+                    link.innerHTML = link.innerHTML.replace(' ▶', ' ▼');
+                } else {
+                    link.innerHTML = link.innerHTML.replace(' ▼', ' ▶');
+                }
+            }
+            // Close panels when clicking outside footer
+            if (!e.target.closest('.footer-about-col') && !e.target.closest('.footer-expand-panel')) {
+                document.querySelectorAll('.footer-expand-panel.open').forEach(p => p.classList.remove('open'));
+                document.querySelectorAll('.footer-expand-link.open').forEach(l => {
+                    l.classList.remove('open');
+                    l.innerHTML = l.innerHTML.replace(' ▼', ' ▶');
+                });
+            }
+        });
+
+        function closeFooterPanel(btn) {
+            const panel = btn.closest('.footer-expand-panel');
+            panel.classList.remove('open');
+            const link = document.querySelector('.footer-expand-link[data-target="' + panel.id + '"]');
+            if (link) {
+                link.classList.remove('open');
+                link.innerHTML = link.innerHTML.replace(' ▼', ' ▶');
+            }
+        }
+
+        function switchPage(pageId, targetHash) {
+            // Prevent default anchor jump behavior
+            if (window.event) window.event.preventDefault();
+
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            if (pageId === 'about') {
+                document.getElementById('about-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'contact') {
+                document.getElementById('contact-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'offer') {
+                document.getElementById('offer-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'purpose') {
+                document.getElementById('purpose-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'holiday-types') {
+                document.getElementById('holiday-types-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'last-minute') {
+                document.getElementById('last-minute-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'offers') {
+                document.getElementById('offers-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'travel-guides') {
+                document.getElementById('travel-guides-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'mission') {
+                document.getElementById('mission-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if (pageId === 'vision') {
+                document.getElementById('vision-page').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                document.getElementById('landing-page').classList.add('active');
+                if (targetHash) {
+                    setTimeout(() => {
+                        const element = document.getElementById(targetHash);
+                        if (element) {
+                            element.scrollIntoView({ behavior: 'smooth' });
+                        } else {
+                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                        }
+                    }, 50);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        }
+
+        /* ── Hero Slideshow ── */
+        const slides = document.querySelectorAll('.hero-slide');
+        const dots   = document.querySelectorAll('.hero-dot');
+        let currentSlide = 0;
+        let slideTimer   = null;
+        const SLIDE_INTERVAL = 4500; /* ms between slides */
+
+        function goToSlide(index) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+            resetTimer();
+        }
+
+        function nextSlide() {
+            goToSlide((currentSlide + 1) % slides.length);
+        }
+
+        function resetTimer() {
+            clearInterval(slideTimer);
+            slideTimer = setInterval(nextSlide, SLIDE_INTERVAL);
+        }
+
+        /* Kick off the slideshow */
+        resetTimer();
+
+        /* ── Footer expandable blocks ── */
+
+    
+    /* Floating Communication Dock */
+    (function() {
+        var toggle = document.getElementById('floatChatToggle');
+        var channels = document.getElementById('floatChannels');
+        var panel = document.getElementById('floatContactPanel');
+        var backTop = document.getElementById('floatBackTop');
+        var iconOpen = toggle.querySelector('.float-icon-open');
+        var iconClose = toggle.querySelector('.float-icon-close');
+        var badge = toggle.querySelector('.float-badge');
+        var dockOpen = false;
+
+        toggle.addEventListener('click', function() {
+            dockOpen = !dockOpen;
+            channels.classList.toggle('open', dockOpen);
+            panel.classList.toggle('open', dockOpen);
+            toggle.classList.toggle('open', dockOpen);
+            iconOpen.style.display = dockOpen ? 'none' : '';
+            iconClose.style.display = dockOpen ? '' : 'none';
+            if (dockOpen && badge) badge.style.display = 'none';
+        });
+
+        channels.querySelectorAll('.float-channel-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+                if (btn.tagName === 'A' && btn.href && !btn.href.startsWith('javascript')) {
+                    setTimeout(function() {
+                        dockOpen = false;
+                        channels.classList.remove('open');
+                        panel.classList.remove('open');
+                        toggle.classList.remove('open');
+                        iconOpen.style.display = '';
+                        iconClose.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 400) {
+                backTop.classList.add('visible');
+            } else {
+                backTop.classList.remove('visible');
+            }
+        });
+    })();
+
+    /* Quick Contact Form Submit (placeholder for Supabase) */
+    function sendFloatMessage() {
+        var name = document.getElementById('floatName').value.trim();
+        var email = document.getElementById('floatEmail').value.trim();
+        var msg = document.getElementById('floatMessage').value.trim();
+        if (!name || !email || !msg) {
+            alert('Please fill in all fields so we can get back to you.');
+            return;
+        }
+        /* TODO: Connect to Supabase - replace alert with API call */
+        alert('Thank you, ' + name + '! Your message has been received. We will be in touch soon.');
+        document.getElementById('floatName').value = '';
+        document.getElementById('floatEmail').value = '';
+        document.getElementById('floatMessage').value = '';
+        document.getElementById('floatChannels').classList.remove('open');
+        document.getElementById('floatContactPanel').classList.remove('open');
+        document.getElementById('floatChatToggle').classList.remove('open');
+        document.getElementById('floatChatToggle').querySelector('.float-icon-open').style.display = '';
+        document.getElementById('floatChatToggle').querySelector('.float-icon-close').style.display = 'none';
+    }
+
+    
+    /* ── Gibaso Safaris Multilingual Engine ── */
+    /*
+     * The site is a single HTML document containing all page sections.
+     * Google Translate is attached to the whole document, so visible AND
+     * hidden sections are translated and remain translated when switchPage()
+     * changes pages. The custom selector below controls the Google Translate
+     * language without sending the visitor to translate.google.com.
+     */
+    window.gibasoGoogleTranslateReady = false;
+
+    function googleTranslateElementInit() {
+        try {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,zh-CN,es,de,fr',
+                autoDisplay: false,
+                multilanguagePage: true
+            }, 'google_translate_element');
+            window.gibasoGoogleTranslateReady = true;
+            applySavedGibasoLanguage();
+        } catch (e) {
+            console.warn('Gibaso language engine could not initialize:', e);
+        }
+    }
+
+    function setGibasoGoogleLanguage(lang) {
+        var googleLang = lang === 'zh' ? 'zh-CN' : lang;
+        var combo = document.querySelector('.goog-te-combo');
+
+        if (!combo) {
+            /* Google Translate may still be loading. Try again shortly. */
+            setTimeout(function() { setGibasoGoogleLanguage(lang); }, 250);
+            return;
+        }
+
+        if (googleLang === 'en') {
+            combo.value = '';
+        } else {
+            combo.value = googleLang;
+        }
+
+        combo.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+
+    function applySavedGibasoLanguage() {
+        var saved = 'en';
+        try { saved = localStorage.getItem('gibaso_lang') || 'en'; } catch (e) {}
+        updateGibasoLanguageUI(saved);
+        setGibasoGoogleLanguage(saved);
+    }
+
+    function updateGibasoLanguageUI(lang) {
+        var selected = document.querySelector('.lang-option[data-lang="' + lang + '"]');
+        var currentFlag = document.getElementById('langCurrentFlag');
+        var currentLabel = document.getElementById('langCurrentLabel');
+
+        document.querySelectorAll('.lang-option').forEach(function(opt) {
+            opt.classList.toggle('active', opt.getAttribute('data-lang') === lang);
+        });
+
+        if (selected && currentFlag && currentLabel) {
+            currentFlag.textContent = selected.querySelector('.lang-flag').textContent;
+            currentLabel.textContent = selected.querySelector('.lang-opt-label').textContent;
+        }
+    }
+
+    function toggleLangDropdown() {
+        var current = document.getElementById('langCurrent');
+        var dropdown = document.getElementById('langDropdown');
+        current.classList.toggle('open');
+        dropdown.classList.toggle('open');
+    }
+
+    function selectLang(el) {
+        var lang = el.getAttribute('data-lang') || 'en';
+
+        updateGibasoLanguageUI(lang);
+
+        try { localStorage.setItem('gibaso_lang', lang); } catch (e) {}
+
+        document.getElementById('langCurrent').classList.remove('open');
+        document.getElementById('langDropdown').classList.remove('open');
+
+        setGibasoGoogleLanguage(lang);
+    }
+
+    /* Restore saved language preference on load */
+    (function() {
+        try {
+            var saved = localStorage.getItem('gibaso_lang') || 'en';
+            updateGibasoLanguageUI(saved);
+        } catch(e) {
+            updateGibasoLanguageUI('en');
+        }
+
+        /* Close dropdown when clicking outside */
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.lang-float')) {
+                document.getElementById('langCurrent').classList.remove('open');
+                document.getElementById('langDropdown').classList.remove('open');
+            }
+        });
+    })();
+
+    /* Load Google Translate once for the complete HTML document. */
+    (function loadGibasoTranslate() {
+        var holder = document.createElement('div');
+        holder.id = 'google_translate_element';
+        holder.setAttribute('aria-hidden', 'true');
+        holder.style.cssText = 'position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;';
+        document.body.appendChild(holder);
+
+        var script = document.createElement('script');
+        script.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+        script.async = true;
+        script.onerror = function() {
+            console.warn('Gibaso language engine could not load. English remains available.');
+        };
+        document.head.appendChild(script);
+    })();
+
+    </script>
+</body>
+</html>
